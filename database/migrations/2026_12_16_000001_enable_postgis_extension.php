@@ -8,7 +8,10 @@ return new class extends Migration
     public function up(): void
     {
         if (DB::getDriverName() === 'pgsql') {
-            DB::statement('CREATE EXTENSION IF NOT EXISTS postgis');
+            $available = (bool) (DB::selectOne("SELECT EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'postgis') AS avail")->avail ?? false);
+            if ($available) {
+                DB::statement('CREATE EXTENSION IF NOT EXISTS postgis');
+            }
         }
     }
 

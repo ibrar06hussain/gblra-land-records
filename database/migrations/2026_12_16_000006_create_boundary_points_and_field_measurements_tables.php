@@ -29,10 +29,13 @@ return new class extends Migration
         });
 
         if (DB::getDriverName() === 'pgsql') {
-            DB::statement('ALTER TABLE boundary_points ADD COLUMN geom_wgs84 geometry(Point, 4326)');
-            DB::statement('ALTER TABLE boundary_points ADD COLUMN geom_metric geometry(Point, 32643)');
-            DB::statement('CREATE INDEX boundary_points_geom_wgs84_gist_idx ON boundary_points USING GIST (geom_wgs84)');
-            DB::statement('CREATE INDEX boundary_points_geom_metric_gist_idx ON boundary_points USING GIST (geom_metric)');
+            $hasPostGis = (bool) (DB::selectOne("SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'postgis') AS installed")->installed ?? false);
+            if ($hasPostGis) {
+                DB::statement('ALTER TABLE boundary_points ADD COLUMN geom_wgs84 geometry(Point, 4326)');
+                DB::statement('ALTER TABLE boundary_points ADD COLUMN geom_metric geometry(Point, 32643)');
+                DB::statement('CREATE INDEX boundary_points_geom_wgs84_gist_idx ON boundary_points USING GIST (geom_wgs84)');
+                DB::statement('CREATE INDEX boundary_points_geom_metric_gist_idx ON boundary_points USING GIST (geom_metric)');
+            }
         }
 
         Schema::create('field_measurements', function (Blueprint $table) {

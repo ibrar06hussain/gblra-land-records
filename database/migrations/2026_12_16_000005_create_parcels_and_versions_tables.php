@@ -76,14 +76,17 @@ return new class extends Migration
         });
 
         if (DB::getDriverName() === 'pgsql') {
-            DB::statement('ALTER TABLE parcels ADD COLUMN geom_wgs84 geometry(Polygon, 4326)');
-            DB::statement('ALTER TABLE parcels ADD COLUMN geom_metric geometry(Polygon, 32643)');
-            DB::statement('CREATE INDEX parcels_geom_wgs84_gist_idx ON parcels USING GIST (geom_wgs84)');
-            DB::statement('CREATE INDEX parcels_geom_metric_gist_idx ON parcels USING GIST (geom_metric)');
+            $hasPostGis = (bool) (DB::selectOne("SELECT EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'postgis') AS installed")->installed ?? false);
+            if ($hasPostGis) {
+                DB::statement('ALTER TABLE parcels ADD COLUMN geom_wgs84 geometry(Polygon, 4326)');
+                DB::statement('ALTER TABLE parcels ADD COLUMN geom_metric geometry(Polygon, 32643)');
+                DB::statement('CREATE INDEX parcels_geom_wgs84_gist_idx ON parcels USING GIST (geom_wgs84)');
+                DB::statement('CREATE INDEX parcels_geom_metric_gist_idx ON parcels USING GIST (geom_metric)');
 
-            DB::statement('ALTER TABLE parcel_geometry_versions ADD COLUMN geom_wgs84 geometry(Polygon, 4326)');
-            DB::statement('ALTER TABLE parcel_geometry_versions ADD COLUMN geom_metric geometry(Polygon, 32643)');
-            DB::statement('CREATE INDEX parcel_versions_geom_metric_gist_idx ON parcel_geometry_versions USING GIST (geom_metric)');
+                DB::statement('ALTER TABLE parcel_geometry_versions ADD COLUMN geom_wgs84 geometry(Polygon, 4326)');
+                DB::statement('ALTER TABLE parcel_geometry_versions ADD COLUMN geom_metric geometry(Polygon, 32643)');
+                DB::statement('CREATE INDEX parcel_versions_geom_metric_gist_idx ON parcel_geometry_versions USING GIST (geom_metric)');
+            }
         }
     }
 

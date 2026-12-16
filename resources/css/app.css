@@ -1,0 +1,183 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import 'ol/ol.css';
+
+:root {
+    --gb-primary: #14452f;
+    --gb-primary-dark: #0d3020;
+    --gb-accent: #1d6f42;
+    --gb-warn-bg: #fff8e1;
+    --gb-warn-border: #f0ad4e;
+}
+
+body {
+    background-color: #f4f6f5;
+    color: #1c2420;
+    font-size: 0.96rem;
+}
+
+.navbar-gb {
+    background-color: var(--gb-primary);
+}
+
+.navbar-gb .navbar-brand,
+.navbar-gb .nav-link {
+    color: #f8fbf9;
+}
+
+.navbar-gb .nav-link:hover,
+.navbar-gb .nav-link.active {
+    color: #d9f5e5;
+    font-weight: 600;
+}
+
+.pilot-banner {
+    background-color: var(--gb-warn-bg);
+    border-bottom: 1px solid var(--gb-warn-border);
+    color: #5c3c00;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.card {
+    border-color: #dce3df;
+    box-shadow: 0 1px 2px rgba(15, 35, 25, 0.04);
+}
+
+.btn-gb {
+    background-color: var(--gb-primary);
+    border-color: var(--gb-primary);
+    color: #ffffff;
+}
+
+.btn-gb:hover {
+    background-color: var(--gb-primary-dark);
+    border-color: var(--gb-primary-dark);
+    color: #ffffff;
+}
+
+.stat-card {
+    border-left: 4px solid var(--gb-primary);
+}
+
+/* Full-screen GIS Workstation layout */
+.gis-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.gis-topbar {
+    background: var(--gb-primary);
+    color: #fff;
+    padding: 0.45rem 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.gis-toolbar {
+    background: #ffffff;
+    border-bottom: 1px solid #d5ddd8;
+    padding: 0.45rem 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.gis-main {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    position: relative;
+}
+
+.gis-sidebar-left {
+    width: 280px;
+    background: #ffffff;
+    border-right: 1px solid #d5ddd8;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.gis-map-wrap {
+    flex: 1;
+    position: relative;
+    background: #e9eeeb;
+    min-width: 0;
+}
+
+#gis-map {
+    width: 100%;
+    height: 100%;
+}
+
+.gis-sidebar-right {
+    width: 340px;
+    background: #ffffff;
+    border-left: 1px solid #d5ddd8;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.gis-statusbar {
+    background: #1c2420;
+    color: #e6f0ea;
+    font-size: 0.8rem;
+    padding: 0.3rem 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.gis-live-measure {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    z-index: 20;
+    background: rgba(20, 69, 47, 0.94);
+    color: #ffffff;
+    padding: 0.55rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    max-width: 440px;
+}
+
+.gis-tool-btn.active {
+    background-color: var(--gb-primary) !important;
+    border-color: var(--gb-primary) !important;
+    color: #ffffff !important;
+}
+
+.parcel-list-item {
+    cursor: pointer;
+    border-left: 4px solid transparent;
+}
+
+.parcel-list-item:hover {
+    background-color: #f1f6f3;
+}
+
+.parcel-list-item.selected {
+    background-color: #e4f2ea;
+    border-left-color: var(--gb-primary);
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+    }
+}

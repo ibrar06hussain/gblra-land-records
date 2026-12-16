@@ -249,8 +249,8 @@ class MeasurementService
         if ($this->isPostGisConnection()) {
             $row = DB::selectOne(
                 'SELECT ST_Distance(
-                    ST_Transform(ST_SetSRID(ST_MakePoint(?, ?), 4326), ?),
-                    ST_Transform(ST_SetSRID(ST_MakePoint(?, ?), 4326), ?)
+                    ST_Transform(ST_SetSRID(ST_MakePoint(CAST(? AS double precision), CAST(? AS double precision)), 4326), CAST(? AS integer)),
+                    ST_Transform(ST_SetSRID(ST_MakePoint(CAST(? AS double precision), CAST(? AS double precision)), 4326), CAST(? AS integer))
                 ) AS dist_m',
                 [$lon1, $lat1, $metricSrid, $lon2, $lat2, $metricSrid]
             );
@@ -298,7 +298,7 @@ class MeasurementService
                     SELECT ST_SetSRID(ST_GeomFromGeoJSON(?), 4326) AS wgs84
                 ),
                 m AS (
-                    SELECT wgs84, ST_Transform(wgs84, ?) AS metric FROM g
+                    SELECT wgs84, ST_Transform(wgs84, CAST(? AS integer)) AS metric FROM g
                 )
                 SELECT
                     ST_IsValid(metric) AS is_valid,

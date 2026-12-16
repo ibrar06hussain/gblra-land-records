@@ -317,7 +317,7 @@ class CadastralSpatialService
                     AND a.geom_metric IS NOT NULL
                     AND b.geom_metric IS NOT NULL
                     AND ST_Intersects(a.geom_metric, b.geom_metric)
-                    AND ST_Area(ST_Intersection(a.geom_metric, b.geom_metric)) > ?',
+                    AND ST_Area(ST_Intersection(a.geom_metric, b.geom_metric)) > CAST(? AS double precision)',
                 [$project->id, Parcel::TYPE_CHILD, Parcel::TYPE_CHILD, $overlapTol]
             );
 
@@ -353,7 +353,7 @@ class CadastralSpatialService
                     'SELECT
                         c.id,
                         c.parcel_number,
-                        ST_CoveredBy(c.geom_metric, ST_Buffer(p.geom_metric, ?)) AS is_within,
+                        ST_CoveredBy(c.geom_metric, ST_Buffer(p.geom_metric, CAST(? AS double precision))) AS is_within,
                         ST_Area(ST_Difference(c.geom_metric, p.geom_metric)) AS outside_sqm
                     FROM parcels c
                     JOIN parcels p ON p.id = ?
@@ -567,7 +567,7 @@ class CadastralSpatialService
         DB::statement(
             'UPDATE parcels
              SET geom_wgs84 = ST_SetSRID(ST_GeomFromGeoJSON(?), 4326),
-                 geom_metric = ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326), ?)
+                 geom_metric = ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326), CAST(? AS integer))
              WHERE id = ?',
             [$jsonStr, $jsonStr, $metricSrid, $parcel->id]
         );
@@ -575,7 +575,7 @@ class CadastralSpatialService
         DB::statement(
             'UPDATE parcel_geometry_versions
              SET geom_wgs84 = ST_SetSRID(ST_GeomFromGeoJSON(?), 4326),
-                 geom_metric = ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326), ?)
+                 geom_metric = ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326), CAST(? AS integer))
              WHERE id = ?',
             [$jsonStr, $jsonStr, $metricSrid, $version->id]
         );

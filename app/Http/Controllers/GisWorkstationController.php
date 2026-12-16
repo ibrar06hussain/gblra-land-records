@@ -224,8 +224,8 @@ class GisWorkstationController extends Controller
             if ($this->measurementService->isPostGisConnection()) {
                 DB::statement(
                     'UPDATE boundary_points
-                     SET geom_wgs84 = ST_SetSRID(ST_MakePoint(?, ?), 4326),
-                         geom_metric = ST_Transform(ST_SetSRID(ST_MakePoint(?, ?), 4326), ?)
+                     SET geom_wgs84 = ST_SetSRID(ST_MakePoint(CAST(? AS double precision), CAST(? AS double precision)), 4326),
+                         geom_metric = ST_Transform(ST_SetSRID(ST_MakePoint(CAST(? AS double precision), CAST(? AS double precision)), 4326), CAST(? AS integer))
                      WHERE id = ?',
                     [$pt->longitude, $pt->latitude, $pt->longitude, $pt->latitude, $metricSrid, $pt->id]
                 );
